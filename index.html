@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+        }
+        .form-control {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            border: none;
+            color: white;
+            font-size: 1em;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="contactForm">
+        <h2>Contact Us</h2>
+
+        <div class="form-control">
+            <label for="name">Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="form-control">
+            <label for="email">Email</label>
+            <input type="text" id="email">
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="form-control">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4"></textarea>
+            <div class="error" id="messageError"></div>
+        </div>
+
+        <button type="submit">Submit</button>
+        <div class="success" id="successMessage"></div>
+    </form>
+
+    <script>
+        const form = document.getElementById('contactForm');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent form submission
+
+            // Get input values
+            let name = document.getElementById('name').value.trim();
+            let email = document.getElementById('email').value.trim();
+            let message = document.getElementById('message').value.trim();
+
+            // Error message elements
+            let nameError = document.getElementById('nameError');
+            let emailError = document.getElementById('emailError');
+            let messageError = document.getElementById('messageError');
+            let successMessage = document.getElementById('successMessage');
+
+            // Reset messages
+            nameError.textContent = '';
+            emailError.textContent = '';
+            messageError.textContent = '';
+            successMessage.textContent = '';
+
+            let valid = true;
+
+            // Name validation
+            if (name === '') {
+                nameError.textContent = 'Name is required';
+                valid = false;
+            }
+
+            // Email validation
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                emailError.textContent = 'Email is required';
+                valid = false;
+            } else if (!emailPattern.test(email)) {
+                emailError.textContent = 'Invalid email format';
+                valid = false;
+            }
+
+            // Message validation
+            if (message === '') {
+                messageError.textContent = 'Message is required';
+                valid = false;
+            }
+
+            // Show success message
+            if (valid) {
+                successMessage.textContent = 'Form submitted successfully!';
+                form.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
